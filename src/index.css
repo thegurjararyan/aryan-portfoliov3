@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-void: #0b0a09;
+  --color-coal: #151311;
+  --color-smoke: #221f1b;
+  --color-bone: #ede6d8;
+  --color-paper: #f4efe5;
+  --color-ash: #8c857a;
+  --color-ember: #ff5a1f;
+  --color-saffron: #ffb547;
+  --color-glacier: #8fd3c8;
+  /* fixed colours for text over photography — never swap with theme */
+  --color-snow: #ede6d8;
+  --color-ink: #0b0a09;
+
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Light theme: the semantic tokens swap. `void` is always the page,
+   `bone` is always the ink, `paper` is always the inverse section. */
+html[data-theme='light'] {
+  --color-void: #f3eee4;
+  --color-coal: #ebe4d6;
+  --color-smoke: #ddd5c6;
+  --color-bone: #16130f;
+  --color-paper: #16130f;
+  --color-ash: #7a7266;
+  --color-ember: #e5470c;
+  --color-saffron: #b87309;
+  --color-glacier: #2c8a7e;
+  color-scheme: light;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@layer base {
+  html {
+    background: var(--color-void);
+    color-scheme: dark;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  body {
+    @apply bg-void text-bone font-sans antialiased;
+    font-feature-settings: 'ss01', 'ss02';
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-void);
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html.has-cursor,
+    html.has-cursor * {
+      cursor: none !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1600px] px-5 md:px-10 lg:px-14;
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-ash;
+  }
+  .display {
+    @apply font-serif leading-[0.86] tracking-[-0.02em];
+  }
+  .hairline {
+    @apply border-bone/12;
+  }
+  .text-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1px currentColor;
+  }
+  /* Masks for line-reveal animations. Extra room below (and to the sides, for
+     italic overhang) keeps descenders like g, y, p from being cropped. */
+  .split-line {
+    overflow: clip;
+    padding: 0.04em 0.12em 0.24em;
+    margin: -0.04em -0.12em -0.24em;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-bone/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-bone/75 md:px-3 md:text-[11px];
+  }
+}
+
+@layer utilities {
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Horizontal swipe track — mobile/tablet only; desktop layouts take over at lg */
+  @media (max-width: 1023.98px) {
+    .swipe-track {
+      display: flex;
+      gap: 0.875rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-inline: 1.25rem;
+      scroll-padding-inline: 1.25rem;
+    }
+    .swipe-track::-webkit-scrollbar {
+      display: none;
+    }
+    .swipe-track > [data-swipe-item] {
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,42 @@
+export const credentials = [
+  {
+    id: 'ccdv-f',
+    kind: 'Certification',
+    title: 'Claude Certified Developer Foundations',
+    issuer: 'Anthropic',
+    date: 'Dec 2026',
+    href: 'https://www.anthropic.com',
+  },
+  {
+    id: 'cca',
+    kind: 'Certification',
+    title: 'Claude Certified Associate',
+    issuer: 'Anthropic',
+    date: '2026',
+    href: 'https://www.anthropic.com',
+  },
+  {
+    id: 'springer',
+    kind: 'Publication',
+    title: 'Mango Leaf Disease Detection Using Deep Learning',
+    issuer: 'Springer Nature · CCIS Vol. 2267 · ICRIC',
+    date: '2024',
+    href: 'https://link.springer.com',
+  },
+  {
+    id: 'gcp',
+    kind: 'Continuing Ed.',
+    title: 'Prompt Design in Vertex AI · Intro to Generative AI',
+    issuer: 'Google Cloud Skills Boost',
+    date: 'May 2024',
+    href: 'https://www.cloudskillsboost.google',
+  },
+  {
+    id: 'bca',
+    kind: 'Education',
+    title: 'Bachelor of Computer Applications — CGPA 8.3',
+    issuer: 'Graphic Era University, Dehradun',
+    date: '2022 – 25',
+    href: 'https://linkedin.com/in/thegurjararyan',
+  },
+];
